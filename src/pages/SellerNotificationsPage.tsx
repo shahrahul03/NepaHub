@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 
 type TabId = 'all' | 'orders' | 'reviews' | 'system'
 
-interface Notification {
+interface SellerNotification {
   id: string
   type: 'new_order' | 'low_stock' | 'new_review' | 'return_request' | 'payout' | 'product_approved' | 'system_update'
   title: string
@@ -19,7 +19,7 @@ interface Notification {
   read: boolean
 }
 
-const notifications: Notification[] = [
+const notifications: SellerNotification[] = [
   { id: 'n1', type: 'new_order', title: 'New Order Received', message: 'New order #ORD-0045 from Anita Sharma', timestamp: '2026-06-23T09:30:00', read: false },
   { id: 'n2', type: 'new_order', title: 'New Order Received', message: 'New order #ORD-0044 from Ramesh KC', timestamp: '2026-06-23T08:15:00', read: false },
   { id: 'n3', type: 'low_stock', title: 'Low Stock Alert', message: 'Hiking Boots Pro is running low (3 remaining)', timestamp: '2026-06-23T07:00:00', read: false },

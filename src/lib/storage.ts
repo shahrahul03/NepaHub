@@ -1,4 +1,4 @@
-import type { CartItem, WishlistItem, Order, Product, SellerDraft, UserPreferences } from '@/types'
+import type { CartItem, WishlistItem, Order, Product, SellerDraft, UserPreferences, AppNotification } from '@/types'
 
 export const STORAGE_KEY = 'nepahub_store'
 export const CURRENT_VERSION = 1
@@ -10,7 +10,7 @@ export interface PersistedStore {
   orders: Order[]
   recentlyViewed: Product[]
   searchHistory: string[]
-  notifications: Notification[]
+  notifications: AppNotification[]
   sellerDraft: SellerDraft | null
   preferences: UserPreferences
 }
@@ -62,7 +62,7 @@ function runMigrations(data: Record<string, unknown>): PersistedStore {
     orders: Array.isArray(migrated.orders) ? (migrated.orders as Order[]) : [],
     recentlyViewed: Array.isArray(migrated.recentlyViewed) ? (migrated.recentlyViewed as Product[]) : [],
     searchHistory: Array.isArray(migrated.searchHistory) ? (migrated.searchHistory as string[]) : [],
-    notifications: Array.isArray(migrated.notifications) ? (migrated.notifications as Notification[]) : [],
+    notifications: Array.isArray(migrated.notifications) ? (migrated.notifications as AppNotification[]) : [],
     sellerDraft: (migrated.sellerDraft as SellerDraft) || null,
     preferences: (migrated.preferences as UserPreferences) || defaultPrefs,
   }
@@ -115,7 +115,6 @@ export function saveState(partial: Partial<PersistedStore>): void {
       },
       ...(existing || {}),
       ...partial,
-      version: CURRENT_VERSION,
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(merged))
   } catch {

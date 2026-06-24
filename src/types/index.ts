@@ -238,6 +238,15 @@ export interface SupportTicket {
   lastMessage?: string
 }
 
+export interface AppNotification {
+  id: string
+  title: string
+  message: string
+  type: string
+  read: boolean
+  date: string
+}
+
 export interface UserPreferences {
   theme: 'light' | 'dark' | 'system'
   currency: string

@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, useEffect, useState, type ReactNode } from 'react'
 import { loadState, saveState } from '@/lib/storage'
-import type { CartItem, WishlistItem, Product, OutfitItem, Order, OrderStatus, ReturnRequest, RewardTransaction, Reward, SupportTicket, PlatformStats, FAQItem, SellerDraft, UserPreferences } from '@/types'
+import type { CartItem, WishlistItem, Product, OutfitItem, Order, OrderStatus, ReturnRequest, RewardTransaction, Reward, SupportTicket, PlatformStats, FAQItem, SellerDraft, UserPreferences, AppNotification } from '@/types'
 
 interface StoreState {
   cart: CartItem[]
@@ -15,7 +15,7 @@ interface StoreState {
   availableRewards: Reward[]
   returnRequests: ReturnRequest[]
   supportTickets: SupportTicket[]
-  notifications: { id: string; title: string; message: string; type: string; read: boolean; date: string }[]
+  notifications: AppNotification[]
   orders: Order[]
   sellerDraft: SellerDraft | null
   preferences: UserPreferences
@@ -45,7 +45,7 @@ type Action =
   | { type: 'UPDATE_RETURN_STATUS'; payload: { id: string; status: string } }
   | { type: 'ADD_TICKET'; payload: { ticket: SupportTicket } }
   | { type: 'UPDATE_TICKET_STATUS'; payload: { id: string; status: string } }
-  | { type: 'ADD_NOTIFICATION'; payload: { notification: { id: string; title: string; message: string; type: string; read: boolean; date: string } } }
+  | { type: 'ADD_NOTIFICATION'; payload: { notification: AppNotification } }
   | { type: 'MARK_NOTIFICATION_READ'; payload: { id: string } }
   | { type: 'ADD_ORDER'; payload: { order: Order } }
   | { type: 'UPDATE_ORDER_STATUS'; payload: { id: string; status: OrderStatus; description: string } }
@@ -362,7 +362,7 @@ interface StoreContextType extends StoreState {
   updateReturnStatus: (id: string, status: string) => void
   addTicket: (ticket: SupportTicket) => void
   updateTicketStatus: (id: string, status: string) => void
-  addNotification: (notification: { id: string; title: string; message: string; type: string; read: boolean; date: string }) => void
+  addNotification: (notification: AppNotification) => void
   markNotificationRead: (id: string) => void
   addOrder: (order: Order) => void
   updateOrderStatus: (id: string, status: OrderStatus, description: string) => void
@@ -512,7 +512,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const updateTicketStatus = (id: string, status: string) =>
     dispatch({ type: 'UPDATE_TICKET_STATUS', payload: { id, status } })
 
-  const addNotification = (notification: { id: string; title: string; message: string; type: string; read: boolean; date: string }) =>
+  const addNotification = (notification: AppNotification) =>
     dispatch({ type: 'ADD_NOTIFICATION', payload: { notification } })
 
   const markNotificationRead = (id: string) =>
